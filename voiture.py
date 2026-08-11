@@ -13,9 +13,21 @@ class Voiture:
         self.id = Voiture.dernier_id
         Voiture.dernier_id += 1
 
-        self.nb_roue = nb_roue
+        # __ => privé
+        self.__nb_roue = nb_roue
         self.couleur = couleur
         self.vitesse = 0
+
+    @property
+    def nb_roue(self):
+        return self.__nb_roue
+
+    @nb_roue.setter
+    def nb_roue(self, nb_roue):
+        if nb_roue < 0:
+            print("nombre de roue invalide")
+        else:
+            self.__nb_roue = nb_roue
 
     # mon_instance.accelerer(50) ou mon_instance.accelerer()
     def accelerer(self, acceleration = 50):
@@ -27,7 +39,15 @@ class Voiture:
     def klaxoner (self):
         print("Tut tut")
 
+    def __str__(self):
+        return f"voiture {self.id} {self.couleur} {self.nb_roue}"
 
+    # result = voiture - other
+    def __sub__(self, other:int):
+        self.nb_roue -= other
+        return self.nb_roue
+    def __isub__(self, other):
+        pass
 
 print(f"depuis Voiture : {__name__}")
 # permet l'éxécution de ce bloc uniquement 
@@ -40,9 +60,10 @@ if __name__ == "__main__":
     voiture_blanche = Voiture(4)
     voiture_blanche.klaxoner()
     print(Voiture.dernier_id, voiture_blanche.dernier_id)
-    print(f"voiture {voiture_blanche.id} {voiture_blanche.couleur} {voiture_blanche.nb_roue}")
-    print("voiture "+str(voiture_blanche.id)+" "+voiture_blanche.couleur+" "+str(voiture_blanche.nb_roue))
-
+    print(voiture_blanche)
+    
     voiture_rouge = Voiture(4, 'rouge')
     print(Voiture.dernier_id, voiture_blanche.dernier_id, voiture_rouge.dernier_id)
-    print(f"voiture {voiture_rouge.id} {voiture_rouge.couleur} {voiture_rouge.nb_roue}")
+    print(voiture_rouge)
+    print(voiture_rouge - 2)
+    print(voiture_rouge)
