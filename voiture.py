@@ -5,6 +5,7 @@ class Voiture:
     # attribut lié à la classe
     dernier_id = 1
 
+
     # constructeur de la classe: 
     # définir les valeurs des attributs de l'instance
     def __init__(self, nb_roue, couleur = 'blanc'):
