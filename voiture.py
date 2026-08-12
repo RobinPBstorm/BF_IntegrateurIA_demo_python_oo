@@ -31,6 +31,10 @@ class Voiture:
 
     # mon_instance.accelerer(50) ou mon_instance.accelerer()
     def accelerer(self, acceleration = 50):
+        print("accélération depuis la voiture")
+        if acceleration < 0:
+            print("pas d'accélration négative")
+            acceleration = 0
         self.vitesse += acceleration
 
     def deccelerer(self, decceleration = 50):
@@ -61,6 +65,7 @@ if __name__ == "__main__":
     voiture_blanche.klaxoner()
     print(Voiture.dernier_id, voiture_blanche.dernier_id)
     print(voiture_blanche)
+    print(voiture_blanche.accelerer())
     
     voiture_rouge = Voiture(4, 'rouge')
     print(Voiture.dernier_id, voiture_blanche.dernier_id, voiture_rouge.dernier_id)
