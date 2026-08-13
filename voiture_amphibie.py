@@ -1,7 +1,7 @@
 from bateau import Bateau
 from voiture import Voiture
 
-class VoitureAmphibie(Voiture, Bateau):
+class VoitureAmphibie(Bateau, Voiture):
     def __init__(self, nb_roue, couleur, tirant_eau):
         Voiture.__init__(self,nb_roue)
         Bateau.__init__(self, couleur, tirant_eau)
@@ -20,7 +20,7 @@ if __name__ == "__main__":
     print(voiture_amphibie.tirant_eau)
     print(voiture_amphibie)
 
-    voiture_amphibie.accelerer(False)
+    voiture_amphibie.accelerer()
     print(voiture_amphibie.vitesse)
 
     #print(VoitureAmphibie.__mro__)

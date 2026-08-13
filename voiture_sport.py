@@ -1,7 +1,7 @@
 from voiture import Voiture
 
 class VoitureSport(Voiture):
-    def __init__(self, nb_roue, a_turbo = False, couleur= 'blanc'):
+    def __init__(self, nb_roue, a_turbo = False, couleur = 'blanc'):
         self.a_turbo = a_turbo
         super().__init__(nb_roue, couleur)
 

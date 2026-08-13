@@ -4,7 +4,7 @@ class Bateau:
         self.couleur = couleur
         self.tirant_eau = tirant_eau
 
-    def accelerer(self, acceleration):
+    def accelerer(self, acceleration = 50):
         print("accélération depuis le bateau")
         self.vitesse += acceleration
 

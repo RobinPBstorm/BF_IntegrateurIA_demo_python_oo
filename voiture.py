@@ -1,3 +1,6 @@
+from getter_setter import getter_setter
+from nombre_roue_exception import NombreRoueException
+
 # UpperCamelCase | PascalCase : convention de noammage
 # sans espace 
 # chaque mot commence par une majuscule
@@ -14,7 +17,8 @@ class Voiture:
         Voiture.dernier_id += 1
 
         # __ => privé
-        self.__nb_roue = nb_roue
+        self.__nb_roue = 0
+        self.nb_roue = nb_roue
         self.couleur = couleur
         self.vitesse = 0
 
@@ -25,9 +29,13 @@ class Voiture:
     @nb_roue.setter
     def nb_roue(self, nb_roue):
         if nb_roue < 0:
-            print("nombre de roue invalide")
-        else:
-            self.__nb_roue = nb_roue
+            raise NombreRoueException(nb_roue)
+
+        self.__nb_roue = nb_roue
+
+    # @getter_setter
+    # def couleur():
+    #     pass
 
     # mon_instance.accelerer(50) ou mon_instance.accelerer()
     def accelerer(self, acceleration = 50):
@@ -48,8 +56,14 @@ class Voiture:
 
     # result = voiture - other
     def __sub__(self, other:int):
-        self.nb_roue -= other
+        try:
+            self.nb_roue = self.nb_roue -  other
+        except NombreRoueException as exception:
+            raise exception
+        
         return self.nb_roue
+
+    # voiture - other
     def __isub__(self, other):
         pass
 
@@ -61,14 +75,27 @@ print(f"depuis Voiture : {__name__}")
 if __name__ == "__main__":
     # instance
     # fstring | interpolation : format de texte à afficher
-    voiture_blanche = Voiture(4)
+    voiture_blanche = Voiture(1)
+    voiture_rouge = Voiture(4, 'rouge')
+
     voiture_blanche.klaxoner()
     print(Voiture.dernier_id, voiture_blanche.dernier_id)
     print(voiture_blanche)
     print(voiture_blanche.accelerer())
-    
-    voiture_rouge = Voiture(4, 'rouge')
+
+    try:
+        print(voiture_blanche - 2)
+    except NombreRoueException as exception:
+            print(exception)
+
     print(Voiture.dernier_id, voiture_blanche.dernier_id, voiture_rouge.dernier_id)
     print(voiture_rouge)
-    print(voiture_rouge - 2)
+    print(voiture_blanche.nb_roue)
+
+    try:   
+        print(voiture_rouge.nb_roue - 1)
+        print(voiture_rouge - 2)
+    except NombreRoueException as exception:
+        print(exception)
+
     print(voiture_rouge)
