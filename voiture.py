@@ -67,6 +67,10 @@ class Voiture:
     def __isub__(self, other):
         pass
 
+    @staticmethod
+    def peut_rouler(voiture: Voiture):
+        return voiture.nb_roue > 0
+
 print(f"depuis Voiture : {__name__}")
 # permet l'éxécution de ce bloc uniquement 
 # si ce fichier est le fichier de lancement
@@ -77,6 +81,7 @@ if __name__ == "__main__":
     # fstring | interpolation : format de texte à afficher
     voiture_blanche = Voiture(1)
     voiture_rouge = Voiture(4, 'rouge')
+    print(Voiture.peut_rouler(voiture_blanche))
 
     voiture_blanche.klaxoner()
     print(Voiture.dernier_id, voiture_blanche.dernier_id)
